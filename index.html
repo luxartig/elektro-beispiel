@@ -1,0 +1,1107 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Beispielseite Elektro & PV</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Instrument+Sans:wght@400..600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: dunkle Anthrazit-Bänder für Hero/Abschluss, ruhige Off-White-Flächen dazwischen, 12er-Raster, eine Akzentfarbe (per Branding-Panel austauschbar). Bewusst ein fester Look (eine Website, kein Theme-Wechsel). */
+:root{
+  color-scheme: light;
+  --ink:#121519;        /* Anthrazit, leicht kühl */
+  --ink-2:#1A1E23;
+  --ink-line:rgba(255,255,255,.10);
+  --ink-text:#E9EAEC;
+  --ink-muted:#9AA1A9;
+  --paper:#F4F4F2;
+  --surface:#FFFFFF;
+  --text:#191C20;
+  --muted:#5A6068;
+  --line:#DFE0DD;
+  --accent:#B8733F;     /* Kupfer – Platzhalter bis zum Logo */
+  --accent-ink:#FFFFFF;
+  --accent-soft:color-mix(in srgb, var(--accent) 14%, transparent);
+  --f-display:"Archivo", "Helvetica Neue", Arial, sans-serif;
+  --f-body:"Instrument Sans", "Segoe UI", Helvetica, Arial, sans-serif;
+  --f-mono:"JetBrains Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+  --max:1200px;
+  --r:6px;
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+body{background:var(--paper);color:var(--text);font-family:var(--f-body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--ink)}
+a{color:inherit}
+h1,h2,h3{font-family:var(--f-display);font-stretch:108%;line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h2{font-size:clamp(1.9rem,1.2rem + 2.4vw,3rem);font-weight:650}
+h3{font-size:1.25rem;font-weight:600;letter-spacing:-.01em}
+p{margin:0}
+.wrap{max-width:var(--max);margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.eyebrow{font-family:var(--f-mono);font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.dark .eyebrow{color:var(--ink-muted)}
+.lead{font-size:1.15rem;color:var(--muted);max-width:60ch}
+.dark{background:var(--ink);color:var(--ink-text)}
+.dark .lead{color:var(--ink-muted)}
+section{padding-block:clamp(64px,8vw,120px)}
+.sec-head{display:grid;gap:16px;margin-bottom:48px;max-width:760px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:600 1rem/1 var(--f-body);padding:16px 22px;border-radius:var(--r);border:1px solid transparent;cursor:pointer;text-decoration:none;transition:transform .15s ease, background .2s ease, border-color .2s ease}
+.btn:hover{transform:translateY(-1px)}
+.btn-primary{background:var(--accent);color:var(--accent-ink)}
+.btn-ghost{background:transparent;color:inherit;border-color:currentColor;opacity:.92}
+.dark .btn-ghost{border-color:var(--ink-line);color:var(--ink-text)}
+.dark .btn-ghost:hover{border-color:var(--ink-muted)}
+.btn svg{width:18px;height:18px}
+.link-arrow{font-weight:600;text-decoration:none;display:inline-flex;gap:8px;align-items:center;color:var(--text)}
+.link-arrow::after{content:"→";color:var(--accent);transition:transform .2s}
+.link-arrow:hover::after{transform:translateX(4px)}
+
+/* Header */
+.site-head{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:color-mix(in srgb,var(--ink) 94%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--ink-line);color:var(--ink-text)}
+.head-in{display:flex;align-items:center;gap:24px;height:72px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;min-width:0}
+.logo-mark{width:38px;height:38px;flex:none;display:block}
+.logo-mark svg{width:100%;height:100%;display:block}
+.logo-opts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.logo-opt{aspect-ratio:1;border-radius:8px;background:var(--ink);border:2px solid transparent;cursor:pointer;display:grid;place-items:center;padding:10px}
+.logo-opt svg{width:100%;height:100%}
+.logo-opt[aria-pressed="true"]{border-color:var(--accent)}
+.logo-text{display:grid;line-height:1.1;min-width:0}
+.logo-name{font-family:var(--f-display);font-weight:700;font-stretch:112%;font-size:1.02rem;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.logo-sub{font-family:var(--f-mono);font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-muted);white-space:nowrap}
+.nav{display:flex;gap:28px;margin-left:auto}
+.nav a{text-decoration:none;font-size:.95rem;color:var(--ink-muted);transition:color .2s}
+.nav a:hover{color:var(--ink-text)}
+.head-tel{font-family:var(--f-mono);font-size:.9rem;text-decoration:none;color:var(--ink-text);white-space:nowrap}
+.head-cta{padding:12px 18px;font-size:.92rem}
+.head-icon{display:none}
+@media (max-width:980px){.nav{display:none}.head-tel{margin-left:auto}}
+@media (max-width:640px){.head-tel,.head-cta{display:none}.head-icon{display:inline-flex;margin-left:auto;width:44px;height:44px;align-items:center;justify-content:center;border:1px solid var(--ink-line);border-radius:var(--r);color:var(--ink-text)}.logo-sub{display:none}}
+
+/* Hero */
+.hero{padding-block:clamp(48px,7vw,96px) clamp(56px,7vw,96px)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(32px,5vw,72px);align-items:center}
+.hero-grid>*{min-width:0}
+.hero-kicker{font-family:var(--f-mono);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-muted);display:flex;flex-wrap:wrap;gap:6px 12px;margin-bottom:28px}
+.hero-kicker span+span::before{content:"·";margin-right:12px;color:var(--accent)}
+.hero h1{font-size:clamp(2.6rem,1.4rem + 4.6vw,5rem);font-weight:700;font-stretch:112%;letter-spacing:-.035em}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero .lead{margin-top:24px;font-size:clamp(1.05rem,1rem + .3vw,1.22rem)}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.proof{display:flex;flex-wrap:wrap;gap:10px;margin-top:36px}
+.proof li{list-style:none;font-family:var(--f-mono);font-size:.76rem;letter-spacing:.04em;padding:8px 12px;border:1px solid var(--ink-line);border-radius:999px;color:var(--ink-muted);display:flex;gap:8px;align-items:center}
+.proof li b{color:var(--ink-text);font-weight:500}
+.proof{padding:0;margin-bottom:0}
+.ph-tag{font-family:var(--f-mono);font-size:.64rem;letter-spacing:.08em;text-transform:uppercase;padding:2px 6px;border-radius:3px;background:var(--accent-soft);color:var(--accent)}
+@media (max-width:900px){.hero-grid{grid-template-columns:1fr}}
+
+/* Energiesystem */
+.energy{background:var(--ink-2);border:1px solid var(--ink-line);border-radius:10px;padding:20px}
+.energy svg{width:100%;height:auto;display:block}
+.energy .node rect{fill:var(--ink);stroke:var(--ink-line);transition:stroke .2s, fill .2s}
+.energy .node{cursor:pointer}
+.energy .node:hover rect,.energy .node.on rect{stroke:var(--accent);fill:color-mix(in srgb,var(--accent) 10%,var(--ink))}
+.energy .node text{fill:var(--ink-text);font-family:var(--f-body);font-size:13px;font-weight:600}
+.energy .node .val{fill:var(--ink-muted);font-family:var(--f-mono);font-size:10.5px;font-weight:400}
+.energy .ico{stroke:var(--accent);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.energy .wire{stroke:var(--ink-line);stroke-width:2;fill:none}
+.energy .flow{stroke:var(--accent);stroke-width:2;fill:none;stroke-dasharray:4 10;animation:flow 1.6s linear infinite}
+.energy .flow.rev{animation-direction:reverse}
+@keyframes flow{to{stroke-dashoffset:-28}}
+.energy-info{border-top:1px solid var(--ink-line);margin-top:12px;padding-top:16px;min-height:96px;display:grid;gap:6px}
+.energy-info h3{font-size:1.02rem;color:var(--ink-text)}
+.energy-info p{color:var(--ink-muted);font-size:.95rem}
+.energy-hint{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-muted)}
+
+/* Kennzahlen */
+.stats{border-top:1px solid var(--ink-line);padding-block:40px 48px}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.stat{display:grid;gap:6px;min-width:0}
+.stat .n{font-family:var(--f-mono);font-size:clamp(2rem,1.4rem + 2vw,3rem);font-weight:500;color:var(--accent);letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1}
+.stat .l{color:var(--ink-muted);font-size:.92rem}
+.stats-note{margin-top:24px;font-family:var(--f-mono);font-size:.72rem;color:var(--ink-muted);letter-spacing:.04em}
+@media (max-width:760px){.stats-grid{grid-template-columns:repeat(2,1fr);row-gap:32px}}
+
+/* Zwei Wege */
+.ways{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.way{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:grid;text-decoration:none;color:var(--text);transition:border-color .2s, transform .2s}
+.way:hover{border-color:var(--accent);transform:translateY(-2px)}
+.way-body{padding:28px;display:grid;gap:12px}
+.way-body p{color:var(--muted)}
+.way ul{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:4px 0 0}
+.way li{list-style:none;font-size:.85rem;padding:5px 10px;border:1px solid var(--line);border-radius:999px;color:var(--muted)}
+@media (max-width:760px){.ways{grid-template-columns:1fr}}
+
+/* Foto-Platzhalter (bis echte Projektfotos vorliegen) */
+.ph{position:relative;aspect-ratio:16/10;max-width:100%;overflow:hidden;background:#20262D}
+.ph::after{content:attr(data-label);position:absolute;left:14px;bottom:12px;font-family:var(--f-mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.78);background:rgba(0,0,0,.35);padding:4px 8px;border-radius:3px}
+.ph-pv{background:
+  linear-gradient(160deg,rgba(255,255,255,.0) 40%,rgba(255,255,255,.07) 41%,rgba(255,255,255,0) 60%),
+  repeating-linear-gradient(90deg,transparent 0 46px,rgba(255,255,255,.16) 46px 48px),
+  repeating-linear-gradient(0deg,transparent 0 76px,rgba(255,255,255,.16) 76px 78px),
+  linear-gradient(170deg,#2B3B52,#16202D 70%)}
+.ph-pv{background-size:auto,100% 100%,100% 100%,auto;transform-origin:center}
+.ph-el{background:
+  repeating-linear-gradient(90deg,transparent 0 22px,rgba(255,255,255,.10) 22px 24px),
+  linear-gradient(0deg,transparent 0 30%,rgba(255,255,255,.06) 30% 32%,transparent 32% 62%,rgba(255,255,255,.06) 62% 64%,transparent 64%),
+  linear-gradient(180deg,#3A3F45,#24282D)}
+.ph-wb{background:radial-gradient(circle at 70% 40%,color-mix(in srgb,var(--accent) 55%,transparent) 0 6px,transparent 7px),linear-gradient(90deg,transparent 64%,rgba(255,255,255,.08) 64% 76%,transparent 76%),linear-gradient(180deg,#30353B,#1E2226)}
+.ph-person{background:radial-gradient(circle at 50% 38%,#59616B 0 17%,transparent 17.5%),radial-gradient(ellipse at 50% 100%,#59616B 0 42%,transparent 42.5%),linear-gradient(180deg,#3B4148,#262A30)}
+
+/* Referenzen */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.chip{font:500 .9rem/1 var(--f-body);padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--text);color:var(--paper);border-color:var(--text)}
+.refs{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.ref{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:grid;align-content:start}
+.ref-body{padding:20px 22px 24px;display:grid;gap:10px}
+.ref-meta{display:flex;justify-content:space-between;gap:12px;font-family:var(--f-mono);font-size:.74rem;color:var(--muted);letter-spacing:.04em}
+.ref-data{display:flex;flex-wrap:wrap;gap:6px 16px;font-family:var(--f-mono);font-size:.82rem;color:var(--text);border-top:1px solid var(--line);padding-top:12px;margin-top:4px}
+.ref-data span b{color:var(--accent);font-weight:500}
+.refs-foot{margin-top:32px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.refs-note{font-family:var(--f-mono);font-size:.74rem;color:var(--muted)}
+@media (max-width:980px){.refs{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.refs{grid-template-columns:1fr}}
+
+/* Leistungen Elektro */
+.el-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(32px,5vw,72px);align-items:start}
+.el-grid>*{min-width:0}
+.el-list{border-top:1px solid var(--line)}
+.el-item{display:grid;grid-template-columns:1fr auto;gap:8px 24px;align-items:center;padding:22px 4px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--text);transition:padding .2s}
+.el-item:hover{padding-left:12px}
+.el-item p{color:var(--muted);grid-column:1;font-size:.98rem}
+.el-item .arr{grid-row:1/span 2;grid-column:2;color:var(--accent);font-size:1.3rem}
+.el-side{position:sticky;top:110px;display:grid;gap:20px}
+.el-side .ph{border-radius:10px}
+@media (max-width:900px){.el-grid{grid-template-columns:1fr}.el-side{position:static}}
+
+/* Rechner */
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:0;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.calc>*{min-width:0}
+.calc-in{padding:clamp(24px,3vw,40px);display:grid;gap:26px;align-content:start}
+.calc-out{background:var(--ink);color:var(--ink-text);padding:clamp(24px,3vw,40px);display:grid;gap:22px;align-content:start}
+.field{display:grid;gap:10px}
+.field>label,.field>.lbl{font-weight:600;font-size:.95rem;display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.field small{color:var(--muted);font-weight:400;font-size:.82rem}
+.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{font:500 .9rem/1 var(--f-body);padding:11px 14px;border:1px solid var(--line);background:var(--paper);border-radius:var(--r);cursor:pointer;color:var(--text)}
+.seg button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--text);box-shadow:inset 0 0 0 1px var(--accent)}
+.out-big{display:grid;gap:4px}
+.out-big .n{font-family:var(--f-mono);font-size:clamp(2.2rem,1.6rem + 2vw,3.2rem);color:var(--accent);line-height:1;letter-spacing:-.03em}
+.out-row{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.out-cell{border-top:1px solid var(--ink-line);padding-top:12px;display:grid;gap:4px}
+.out-cell .n{font-family:var(--f-mono);font-size:1.35rem;color:var(--ink-text)}
+.out-cell .l,.out-big .l{font-size:.85rem;color:var(--ink-muted)}
+.bars{display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:110px 1fr 48px;gap:12px;align-items:center;font-size:.85rem;color:var(--ink-muted)}
+.bar-track{height:8px;background:var(--ink-line);border-radius:99px;overflow:hidden}
+.bar-fill{height:100%;background:var(--accent);border-radius:99px;transition:width .4s ease}
+.bar-fill.dim{background:color-mix(in srgb,var(--accent) 45%,var(--ink-2))}
+details.assume{border-top:1px solid var(--ink-line);padding-top:14px}
+details.assume summary{cursor:pointer;font-size:.88rem;color:var(--ink-text)}
+.assume-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.assume-grid label{display:grid;gap:6px;font-size:.78rem;color:var(--ink-muted)}
+.assume-grid input{width:100%;font:500 .9rem var(--f-mono);padding:9px 10px;border-radius:var(--r);border:1px solid var(--ink-line);background:var(--ink-2);color:var(--ink-text)}
+.calc-disclaimer{font-size:.8rem;color:var(--ink-muted)}
+@media (max-width:900px){.calc{grid-template-columns:1fr}.assume-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:420px){.bar{grid-template-columns:86px 1fr 42px}}
+
+/* Ablauf */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;counter-reset:s;border-top:1px solid var(--line)}
+.step{padding:28px 24px 0 0;display:grid;gap:10px;align-content:start;position:relative}
+.step::before{counter-increment:s;content:counter(s,decimal-leading-zero);font-family:var(--f-mono);font-size:.8rem;color:var(--accent)}
+.step::after{content:"";position:absolute;top:-4px;left:0;width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.step p{color:var(--muted);font-size:.96rem}
+.step .dur{font-family:var(--f-mono);font-size:.74rem;color:var(--muted);letter-spacing:.04em}
+@media (max-width:860px){.steps{grid-template-columns:1fr 1fr;row-gap:28px}}
+@media (max-width:520px){.steps{grid-template-columns:1fr}}
+
+/* Bewertungen */
+.reviews-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:40px}
+.score{display:flex;gap:16px;align-items:center}
+.score .n{font-family:var(--f-mono);font-size:2.6rem;line-height:1}
+.stars{color:var(--accent);letter-spacing:2px}
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.review{background:var(--surface);border:1px dashed var(--line);border-radius:10px;padding:26px;display:grid;gap:14px;align-content:start}
+.review blockquote{margin:0;font-size:1.05rem;color:var(--muted)}
+.review footer{font-family:var(--f-mono);font-size:.76rem;color:var(--muted)}
+@media (max-width:900px){.reviews{grid-template-columns:1fr}}
+
+/* Ansprechpartner + Nachweise */
+.person{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,5vw,72px);align-items:center}
+.person .ph{aspect-ratio:4/5;border-radius:10px}
+.person-body{display:grid;gap:20px}
+.person-contact{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+.tel-big{font-family:var(--f-mono);font-size:1.3rem}
+.certs{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:64px;padding-top:40px;border-top:1px solid var(--line)}
+.cert{border:1px dashed var(--line);border-radius:8px;min-height:92px;display:grid;place-items:center;text-align:center;padding:12px;font-size:.82rem;color:var(--muted)}
+.cert b{display:block;color:var(--text);font-weight:600;font-size:.88rem;margin-bottom:2px}
+@media (max-width:860px){.person{grid-template-columns:1fr}.person .ph{max-width:420px}.certs{grid-template-columns:repeat(2,1fr)}}
+
+/* Einsatzgebiet */
+.area{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(32px,5vw,72px);align-items:center}
+.area>*{min-width:0}
+.map{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px}
+.map svg{width:100%;height:auto;display:block}
+.map .ring{fill:none;stroke:var(--line);stroke-dasharray:3 5}
+.map .dot{fill:var(--text)}
+.map .hq{fill:var(--accent)}
+.map text{font-family:var(--f-mono);font-size:11px;fill:var(--muted)}
+.map .hq-label{fill:var(--text);font-weight:500}
+.orte{columns:2;column-gap:24px;padding:0;margin:24px 0 0}
+.orte li{list-style:none;break-inside:avoid;padding:10px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px}
+.orte li span{font-family:var(--f-mono);font-size:.78rem;color:var(--muted)}
+@media (max-width:860px){.area{grid-template-columns:1fr}}
+@media (max-width:420px){.orte{columns:1}}
+
+/* Abschluss + Footer */
+.final{text-align:left}
+.final-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:end}
+.final-grid>*{min-width:0}
+.final h2{font-size:clamp(2.2rem,1.2rem + 3.6vw,4rem);font-weight:700;font-stretch:112%;letter-spacing:-.03em}
+.final-contact{display:grid;gap:14px;font-size:.98rem;color:var(--ink-muted)}
+.final-contact b{color:var(--ink-text);font-family:var(--f-mono);font-weight:500}
+@media (max-width:860px){.final-grid{grid-template-columns:1fr}}
+.foot{background:var(--ink);color:var(--ink-muted);border-top:1px solid var(--ink-line);padding-block:48px calc(48px + 64px)}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px;font-size:.92rem}
+.foot-grid>*{min-width:0}
+.foot h4{font-family:var(--f-mono);font-weight:500;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-text);margin:0 0 14px}
+.foot ul{padding:0;margin:0;display:grid;gap:8px}
+.foot li{list-style:none}
+.foot a{text-decoration:none}
+.foot a:hover{color:var(--ink-text)}
+.foot-bottom{margin-top:40px;padding-top:24px;border-top:1px solid var(--ink-line);display:flex;gap:20px;flex-wrap:wrap;font-size:.84rem}
+@media (max-width:860px){.foot-grid{grid-template-columns:1fr 1fr}}
+@media (min-width:641px){.foot{padding-block:48px}}
+
+/* Mobile Kontaktleiste */
+.mbar{display:none}
+@media (max-width:640px){
+  .mbar{display:grid;grid-template-columns:repeat(3,1fr);position:fixed;left:0;right:0;bottom:0;z-index:55;background:var(--ink);border-top:1px solid var(--ink-line);padding:8px max(10px,env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-left,0px));gap:8px}
+  .mbar a,.mbar button{display:grid;place-items:center;gap:2px;padding:8px 4px;border-radius:var(--r);font:600 .78rem var(--f-body);color:var(--ink-text);text-decoration:none;background:var(--ink-2);border:0;cursor:pointer}
+  .mbar .go{background:var(--accent);color:var(--accent-ink)}
+  .mbar svg{width:20px;height:20px}
+}
+
+/* Anfrage-Dialog */
+dialog{border:0;padding:0;border-radius:14px;width:min(640px,calc(100vw - 24px));max-height:calc(100dvh - 24px);background:var(--surface);color:var(--text);box-shadow:0 30px 80px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(12,14,17,.6);backdrop-filter:blur(3px)}
+.dlg{display:grid;grid-template-rows:auto auto 1fr auto;max-height:calc(100dvh - 24px)}
+.dlg-head{padding:22px 24px 0;display:flex;justify-content:space-between;align-items:start;gap:16px}
+.dlg-x{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--surface);cursor:pointer;font-size:1.2rem;color:var(--text);flex:none}
+.dlg-tabs{display:flex;gap:6px;padding:16px 24px 0}
+.dlg-tabs button{flex:1;font:600 .9rem var(--f-body);padding:12px;border-radius:var(--r);border:1px solid var(--line);background:var(--paper);cursor:pointer;color:var(--text)}
+.dlg-tabs button[aria-selected="true"]{background:var(--text);color:var(--surface);border-color:var(--text)}
+.progress{display:flex;gap:6px;padding:18px 24px 0}
+.progress span{flex:1;height:4px;border-radius:9px;background:var(--line)}
+.progress span.on{background:var(--accent)}
+.dlg-body{padding:20px 24px;overflow:auto;display:grid;gap:22px;align-content:start}
+.dlg-step-title{font-family:var(--f-mono);font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.opt{font:500 .92rem/1.25 var(--f-body);text-align:left;padding:14px;border:1px solid var(--line);background:var(--paper);border-radius:var(--r);cursor:pointer;color:var(--text)}
+.opt[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);box-shadow:inset 0 0 0 1px var(--accent)}
+.inp{width:100%;font:400 1rem var(--f-body);padding:13px 14px;border:1px solid var(--line);border-radius:var(--r);background:var(--paper);color:var(--text)}
+textarea.inp{min-height:110px;resize:vertical}
+.req{color:var(--accent)}
+.err{color:#B3261E;font-size:.85rem;min-height:1.1em}
+.check{display:flex;gap:10px;align-items:start;font-size:.9rem;color:var(--muted)}
+.check input{margin-top:4px;accent-color:var(--accent);width:18px;height:18px;flex:none}
+.dlg-foot{padding:16px 24px 22px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.dlg-trust{font-family:var(--f-mono);font-size:.72rem;color:var(--muted)}
+.dlg-btns{display:flex;gap:8px;margin-left:auto}
+.dlg-btns .btn{padding:13px 18px}
+.btn-plain{background:var(--paper);color:var(--text);border-color:var(--line)}
+.done{display:grid;gap:14px;text-align:left;padding:8px 0}
+.done .ok{width:52px;height:52px;border-radius:50%;background:var(--accent-soft);display:grid;place-items:center;color:var(--accent);font-size:1.5rem}
+
+/* Branding-Panel (nur Demo) */
+.brand-fab{position:fixed;z-index:58;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:8px;font:600 .85rem var(--f-body);padding:12px 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--text);box-shadow:0 10px 30px rgba(0,0,0,.18);cursor:pointer}
+.brand-fab i{width:14px;height:14px;border-radius:50%;background:var(--accent);display:block}
+@media (max-width:640px){.brand-fab{bottom:calc(84px + env(safe-area-inset-bottom,0px))}}
+.brand-panel{position:fixed;z-index:59;top:0;right:0;bottom:0;width:min(380px,100vw);background:var(--surface);color:var(--text);border-left:1px solid var(--line);box-shadow:-20px 0 60px rgba(0,0,0,.2);padding:calc(24px + env(safe-area-inset-top,0px)) max(24px,env(safe-area-inset-right,0px)) calc(24px + env(safe-area-inset-bottom,0px)) 24px;overflow:auto;display:grid;gap:20px;align-content:start}
+.brand-panel h3{font-size:1.15rem}
+.brand-panel p{font-size:.88rem;color:var(--muted)}
+.brand-panel .field>label{font-size:.85rem}
+.swatches{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.swatch{width:40px;height:40px;border-radius:50%;border:2px solid var(--surface);box-shadow:0 0 0 1px var(--line);cursor:pointer}
+.swatch[aria-pressed="true"]{box-shadow:0 0 0 2px var(--text)}
+.swatches input[type=color]{width:40px;height:40px;border:1px solid var(--line);border-radius:50%;padding:0;background:none;cursor:pointer}
+.panel-row{display:flex;gap:8px;flex-wrap:wrap}
+/* ===== Lebendigkeit: Bewegung & Licht ===== */
+/* Hero: Lichtschein folgt der Maus, feines Raster driftet */
+.hero{position:relative;overflow:hidden;isolation:isolate}
+.hero-glow{position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(700px circle at var(--gx,72%) var(--gy,28%),color-mix(in srgb,var(--accent) 20%,transparent),transparent 62%)}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;background-image:linear-gradient(var(--ink-line) 1px,transparent 1px),linear-gradient(90deg,var(--ink-line) 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:radial-gradient(ellipse at 70% 30%,#000 5%,transparent 70%);mask-image:radial-gradient(ellipse at 70% 30%,#000 5%,transparent 70%);opacity:.55;animation:grid-drift 40s linear infinite}
+@keyframes grid-drift{to{background-position:64px 64px,64px 64px}}
+/* Hero: gestaffelte Einblendung beim Laden */
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.hero-kicker,.hero h1,.hero .lead,.hero-ctas,.proof,.energy{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+.hero h1{animation-delay:.08s}.hero .lead{animation-delay:.18s}.energy{animation-delay:.22s}.hero-ctas{animation-delay:.28s}.proof{animation-delay:.38s}
+/* Glanz über dem Akzentwort */
+.hero h1 em{background:linear-gradient(100deg,var(--accent) 0 40%,color-mix(in srgb,var(--accent) 45%,#fff) 50%,var(--accent) 60% 100%);background-size:250% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s ease-in-out 1.2s infinite}
+@keyframes shine{0%,55%{background-position:100% 0}100%{background-position:-60% 0}}
+/* Energiesystem: leuchtende Teilchen, aktiver Knoten glüht */
+.energy .spark{fill:var(--accent);filter:drop-shadow(0 0 4px var(--accent))}
+.energy .node.on{filter:drop-shadow(0 0 10px color-mix(in srgb,var(--accent) 55%,transparent))}
+.energy .node.on rect{animation:node-pulse 2.4s ease-in-out infinite}
+@keyframes node-pulse{50%{stroke-width:2.5}}
+/* Kopfzeile: wird beim Scrollen schlanker, Fortschrittslinie */
+.head-in{transition:height .3s ease}
+.site-head.scrolled .head-in{height:60px}
+.scroll-progress{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--accent);transform-origin:0 50%;transform:scaleX(var(--p,0))}
+/* Buttons: Lichtkante beim Überfahren */
+.btn-primary{position:relative;overflow:hidden}
+.btn-primary::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-120%);transition:transform .7s ease}
+.btn-primary:hover::after{transform:translateX(120%)}
+.btn-primary:hover{box-shadow:0 12px 30px -12px var(--accent)}
+/* Karten: heben sich, Lichtkegel folgt der Maus, Foto zoomt sanft */
+.ref{position:relative;transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease}
+.ref:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--accent) 45%,var(--line));box-shadow:0 22px 40px -24px rgba(0,0,0,.4)}
+.way:hover{box-shadow:0 22px 40px -24px rgba(0,0,0,.4)}
+.way::before,.ref::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--accent) 13%,transparent),transparent 45%);opacity:0;transition:opacity .3s}
+.way:hover::before,.ref:hover::before{opacity:1}
+.way .ph,.ref .ph,.el-side .ph{transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.way:hover .ph,.ref:hover .ph{transform:scale(1.045)}
+/* Solarmodule: Sonnenreflex wandert über das Foto */
+.ph-pv::before{content:"";position:absolute;inset:-40%;background:linear-gradient(115deg,transparent 42%,rgba(255,255,255,.16) 50%,transparent 58%);animation:glint 7s ease-in-out infinite;pointer-events:none}
+@keyframes glint{0%,50%{transform:translateX(-55%)}100%{transform:translateX(55%)}}
+/* Elektro-Liste: Akzentlinie wächst beim Überfahren */
+.el-item{position:relative}
+.el-item::before{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--accent);transform:scaleX(0);transform-origin:0;transition:transform .45s ease}
+.el-item:hover::before{transform:scaleX(1)}
+.el-item .arr{transition:transform .3s}
+.el-item:hover .arr{transform:translateX(6px)}
+/* Einsatzgebiet: Funkwellen vom Firmensitz */
+.map .ping{fill:none;stroke:var(--accent);stroke-width:2;transform-box:view-box;transform-origin:260px 190px;animation:ping 3.2s cubic-bezier(.2,.6,.3,1) infinite}
+.map .ping.d2{animation-delay:1.6s}
+@keyframes ping{from{transform:scale(.25);opacity:.9}to{transform:scale(2.4);opacity:0}}
+.map .dot{transition:transform .3s;transform-box:fill-box;transform-origin:center}
+.map svg:hover .dot{transform:scale(1.35)}
+/* Ablauf: Linie zeichnet sich beim Scrollen */
+.steps{border-top-color:transparent;position:relative;view-timeline-name:--steps}
+.steps::before{content:"";position:absolute;top:-1px;left:0;right:0;height:1px;background:var(--line)}
+.steps::after{content:"";position:absolute;top:-1px;left:0;width:100%;height:2px;background:var(--accent);transform-origin:0 50%}
+/* Scroll-Einblendungen (nur Browser mit Scroll-Timeline; sonst sofort sichtbar) */
+@keyframes reveal{from{opacity:0;translate:0 30px}to{opacity:1;translate:0 0}}
+@keyframes draw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@supports (animation-timeline: view()){
+  .sec-head,.way,.ref,.el-item,.el-side,.calc,.step,.review,.person,.cert,.map,.orte li,.final-grid>*,.reviews-head .score{animation:reveal linear both;animation-timeline:view();animation-range:entry 0% entry 45%}
+  .ref:nth-child(3n+2),.step:nth-child(2),.review:nth-child(2),.cert:nth-child(2){animation-range:entry 6% entry 51%}
+  .ref:nth-child(3n),.step:nth-child(3),.review:nth-child(3),.cert:nth-child(3){animation-range:entry 12% entry 57%}
+  .step:nth-child(4),.cert:nth-child(4){animation-range:entry 18% entry 63%}
+  .steps::after{animation:draw linear both;animation-timeline:--steps;animation-range:entry 30% cover 55%}
+}
+/* Beispielseite: echte Fotos */
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph:has(img)::after{display:none}
+.hero-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-3;opacity:.34;-webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.35),#000 70%);mask-image:linear-gradient(90deg,rgba(0,0,0,.35),#000 70%)}
+.person .ph img{object-position:50% 20%}
+.review,.cert{border-style:solid}
+.brand-fab{display:none!important}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--ink-text);padding:12px 18px;border-radius:999px;font-size:.88rem;z-index:70}
+</style>
+
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="logo" href="#top" aria-label="Startseite">
+      <span class="logo-mark" id="logo-mark" aria-hidden="true"></span>
+      <span class="logo-text"><span class="logo-name" data-b="name">Muster Elektrotechnik</span><span class="logo-sub">Meisterbetrieb · <span data-b="ort">Vilshofen</span></span></span>
+    </a>
+    <nav class="nav" aria-label="Hauptnavigation">
+      <a href="#pv">Photovoltaik</a>
+      <a href="#elektro">Elektro</a>
+      <a href="#referenzen">Referenzen</a>
+      <a href="#einsatzgebiet">Einsatzgebiet</a>
+      <a href="#ansprechpartner">Über uns</a>
+    </nav>
+    <a class="head-tel" href="#kontakt" data-b="tel">01234 567890</a>
+    <button class="btn btn-primary head-cta" data-open="pv">Anfrage</button>
+    <a class="head-icon" href="#kontakt" aria-label="Telefonnummer anzeigen"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a>
+  </div>
+  <div class="scroll-progress" id="sp" aria-hidden="true"></div>
+</header>
+
+<main id="top">
+<!-- HERO -->
+<section class="dark hero" aria-labelledby="h1">
+  <img class="hero-photo" src="img/hero.jpg" alt="" aria-hidden="true" fetchpriority="high">
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="wrap hero-grid">
+    <div>
+      <div class="hero-kicker"><span>Elektro-Meisterbetrieb</span><span data-b="ort">Vilshofen</span><span>seit <span data-b="since">2006</span></span></div>
+      <h1 id="h1">Strom, der <em>durchdacht</em> ist.</h1>
+      <p class="lead">Elektroinstallation, Zählerschrank, Wallbox und Photovoltaik mit Speicher. Geplant und ausgeführt von Ihrem Meisterbetrieb in <span data-b="ort">Vilshofen</span>, mit festen Ansprechpartnern und Anlagen, die Sie in Ihrer Nachbarschaft ansehen können.</p>
+      <div class="hero-ctas">
+        <button class="btn btn-primary" data-open="pv">Persönliche PV-Beratung anfragen</button>
+        <button class="btn btn-ghost" data-open="el">Elektro-Projekt anfragen</button>
+      </div>
+      <ul class="proof" aria-label="Nachweise">
+        <li><b>Meisterbetrieb</b></li>
+        <li><b>Innungsbetrieb</b></li>
+        <li><span style="color:var(--accent)">★</span> <b>4,9</b> · 126 Google-Bewertungen</li>
+      </ul>
+    </div>
+
+    <figure class="energy" style="margin:0" aria-label="Energiesystem: Klicken Sie auf ein Element">
+      <svg viewBox="0 0 520 380" role="img" aria-labelledby="energy-title">
+        <title id="energy-title">Energiefluss von Solarmodulen über Wechselrichter zu Haus, Speicher, Wallbox und Netz</title>
+        <!-- Leitungen -->
+        <path class="wire" d="M130 78 H230 V160"/>
+        <path class="wire" d="M290 190 H380"/>
+        <path class="wire" d="M260 220 V300 H170"/>
+        <path class="wire" d="M260 220 V300 H350"/>
+        <path class="wire" d="M440 160 V90"/>
+        <path class="flow" d="M130 78 H230 V160"/>
+        <path class="flow" d="M290 190 H380"/>
+        <path class="flow" d="M260 220 V300 H170"/>
+        <path class="flow" d="M260 220 V300 H350"/>
+        <path class="flow rev" d="M440 160 V90"/>
+        <circle class="spark" r="3.2"><animateMotion dur="1.9s" repeatCount="indefinite" path="M130 78 H230 V160"/></circle>
+        <circle class="spark" r="3.2"><animateMotion dur="1.3s" repeatCount="indefinite" path="M290 190 H380"/></circle>
+        <circle class="spark" r="3.2"><animateMotion dur="2.1s" repeatCount="indefinite" path="M260 220 V300 H170"/></circle>
+        <circle class="spark" r="3.2"><animateMotion dur="2.4s" repeatCount="indefinite" path="M260 220 V300 H350"/></circle>
+        <circle class="spark" r="3.2"><animateMotion dur="1.6s" repeatCount="indefinite" path="M440 160 V90"/></circle>
+        <!-- Knoten -->
+        <g class="node on" data-k="pv" tabindex="0" role="button" aria-label="Solarmodule">
+          <rect x="16" y="44" width="114" height="68" rx="8"/>
+          <path class="ico" d="M30 92 l8-22 h28 l-8 22z M44 70 l-8 22 M52 70 l-8 22 M34 81 h28"/>
+          <text x="74" y="74">Module</text><text class="val" x="74" y="92">Dach</text>
+        </g>
+        <g class="node" data-k="wr" tabindex="0" role="button" aria-label="Wechselrichter">
+          <rect x="200" y="160" width="120" height="60" rx="8"/>
+          <path class="ico" d="M214 176 h18 v28 h-18z M218 186 q5-6 10 0 M218 196 h10"/>
+          <text x="242" y="186">Wechsel­</text><text x="242" y="202">richter</text>
+        </g>
+        <g class="node" data-k="haus" tabindex="0" role="button" aria-label="Haus">
+          <rect x="380" y="160" width="124" height="60" rx="8"/>
+          <path class="ico" d="M394 192 l14-12 14 12 M398 189 v15 h20 v-15"/>
+          <text x="432" y="186">Haus</text><text class="val" x="432" y="203">Verbrauch</text>
+        </g>
+        <g class="node" data-k="netz" tabindex="0" role="button" aria-label="Stromnetz">
+          <rect x="380" y="30" width="124" height="60" rx="8"/>
+          <path class="ico" d="M402 76 l6-32 6 32 M398 52 h20 M400 62 h16"/>
+          <text x="432" y="56">Netz</text><text class="val" x="432" y="73">Einspeisung</text>
+        </g>
+        <g class="node" data-k="speicher" tabindex="0" role="button" aria-label="Stromspeicher">
+          <rect x="50" y="270" width="120" height="60" rx="8"/>
+          <path class="ico" d="M64 284 h20 v32 h-20z M70 280 h8 M68 306 h12 M68 298 h12"/>
+          <text x="96" y="296">Speicher</text><text class="val" x="96" y="313">für abends</text>
+        </g>
+        <g class="node" data-k="wallbox" tabindex="0" role="button" aria-label="Wallbox">
+          <rect x="350" y="270" width="124" height="60" rx="8"/>
+          <path class="ico" d="M364 284 h16 v32 h-16z M380 296 h6 v12 a4 4 0 0 0 8 0 v-14 M370 294 l-2 6 h4 l-2 6"/>
+          <text x="402" y="296">Wallbox</text><text class="val" x="402" y="313">E-Auto</text>
+        </g>
+      </svg>
+      <figcaption class="energy-info" aria-live="polite">
+        <span class="energy-hint">Ein System · ein Verantwortlicher · Element antippen</span>
+        <h3 id="e-title">Solarmodule</h3>
+        <p id="e-text">Erzeugen Strom auf Ihrem Dach. Wir prüfen vorher Ausrichtung, Verschattung und Zustand des Dachs. Erst danach empfehlen wir eine Anlagengröße.</p>
+      </figcaption>
+    </figure>
+  </div>
+
+  <div class="wrap stats" aria-label="Kennzahlen">
+    <div class="stats-grid">
+      <div class="stat"><span class="n">20</span><span class="l">Jahre Erfahrung</span></div>
+      <div class="stat"><span class="n">640+</span><span class="l">installierte PV-Anlagen</span></div>
+      <div class="stat"><span class="n">7,8 MWp</span><span class="l">installierte Leistung</span></div>
+      <div class="stat"><span class="n">14</span><span class="l">Mitarbeitende, davon 3 Meister</span></div>
+    </div>
+    <p class="stats-note">Stand: November 2026</p>
+  </div>
+</section>
+
+<!-- ZWEI WEGE -->
+<section aria-labelledby="h-ways" id="pv">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Leistungen</span>
+      <h2 id="h-ways">Womit dürfen wir beginnen?</h2>
+      <p class="lead">Zwei Bereiche, ein Meisterbetrieb. Und ein Ansprechpartner, wenn beides zusammengehört.</p>
+    </div>
+    <div class="ways">
+      <a class="way" href="#rechner">
+        <div class="ph"><img src="img/montage.jpg" alt="Zwei Monteure befestigen die Unterkonstruktion für Solarmodule auf einem Dach" loading="lazy" decoding="async"></div>
+        <div class="way-body">
+          <h3>Photovoltaik &amp; Stromspeicher</h3>
+          <p>Wir prüfen Dach, Zählerschrank und Verbrauch, bevor wir eine Anlage empfehlen. Und wir bauen sie selbst, bis zur Inbetriebnahme.</p>
+          <ul><li>Beratung</li><li>Planung</li><li>Montage</li><li>Netzanschluss</li><li>Inbetriebnahme</li></ul>
+          <span class="link-arrow">Photovoltaik entdecken</span>
+        </div>
+      </a>
+      <a class="way" href="#elektro">
+        <div class="ph"><img src="img/verteiler.jpg" alt="Elektriker verdrahtet einen neuen Zählerschrank" loading="lazy" decoding="async"></div>
+        <div class="way-body">
+          <h3>Elektrotechnik</h3>
+          <p>Elektroinstallation für Neubau, Sanierung und Altbau. Sauber geplant, staubarm ausgeführt und mit Prüfprotokoll übergeben.</p>
+          <ul><li>Elektroinstallation</li><li>Zählerschrank</li><li>E-Check</li><li>Smart Home</li><li>Wallbox</li></ul>
+          <span class="link-arrow">Elektro-Leistungen ansehen</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- REFERENZEN -->
+<section aria-labelledby="h-refs" id="referenzen" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Referenzen</span>
+      <h2 id="h-refs">Anlagen, die Sie besichtigen können.</h2>
+      <p class="lead">Eine Auswahl unserer Projekte in <span data-b="ort">Vilshofen</span> und Umgebung, mit den echten Anlagendaten.</p>
+    </div>
+    <div class="filters" role="group" aria-label="Referenzen filtern">
+      <button class="chip" aria-pressed="true" data-f="alle">Alle</button>
+      <button class="chip" aria-pressed="false" data-f="pv">Photovoltaik</button>
+      <button class="chip" aria-pressed="false" data-f="el">Elektro</button>
+      <button class="chip" aria-pressed="false" data-f="wb">Wallbox</button>
+    </div>
+    <div class="refs" id="refs">
+      <article class="ref" data-c="pv"><div class="ph"><img src="img/ref-efh.jpg" alt="Einfamilienhaus mit Photovoltaikanlage aus der Luft" loading="lazy" decoding="async"></div><div class="ref-body"><div class="ref-meta"><span>Windorf</span><span>2025</span></div><h3>Einfamilienhaus mit Speicher</h3><p class="lead" style="font-size:.95rem">Satteldach in Ost-West-Ausrichtung, Zählerschrank erneuert.</p><div class="ref-data"><span><b>12,4</b> kWp</span><span><b>10</b> kWh Speicher</span><span>Satteldach</span></div></div></article>
+      <article class="ref" data-c="el"><div class="ph"><img src="img/ref-altbau.jpg" alt="Elektriker prüft die neue Unterverteilung in einem Altbau" loading="lazy" decoding="async"></div><div class="ref-body"><div class="ref-meta"><span>Hofkirchen</span><span>2024</span></div><h3>Altbausanierung, komplette Elektrik</h3><p class="lead" style="font-size:.95rem">Neue Leitungen und Unterverteilungen im bewohnten Haus.</p><div class="ref-data"><span>Altbau</span><span>Baujahr 1958</span><span><b>3</b> Etagen</span></div></div></article>
+      <article class="ref" data-c="pv"><div class="ph"><img src="img/ref-halle.jpg" alt="Großflächige Photovoltaikanlage auf einem Hallendach" loading="lazy" decoding="async"></div><div class="ref-body"><div class="ref-meta"><span>Aldersbach</span><span>2025</span></div><h3>Hallendach, Landwirtschaft</h3><p class="lead" style="font-size:.95rem">Eigenverbrauch für Kühlung und Lüftung im Betrieb.</p><div class="ref-data"><span><b>148</b> kWp</span><span>Trapezblech</span><span>Gewerbe</span></div></div></article>
+      <article class="ref" data-c="wb" hidden><div class="ph"><img src="img/ref-wallbox.jpg" alt="E-Auto lädt an der Wallbox vor dem Haus" loading="lazy" decoding="async"></div><div class="ref-body"><div class="ref-meta"><span>Vilshofen</span><span>2026</span></div><h3>Wallbox mit PV-Überschussladen</h3><p class="lead" style="font-size:.95rem">Lädt das E-Auto bevorzugt mit eigenem Solarstrom.</p><div class="ref-data"><span><b>11</b> kW</span><span>mit PV</span></div></div></article>
+      <article class="ref" data-c="el" hidden><div class="ph"><img src="img/ref-smarthome.jpg" alt="Smart-Home-Bedienfeld an der Wand eines Neubaus" loading="lazy" decoding="async"></div><div class="ref-body"><div class="ref-meta"><span>Ortenburg</span><span>2024</span></div><h3>Neubau mit Smart Home</h3><p class="lead" style="font-size:.95rem">Licht, Beschattung und Heizung zentral gesteuert.</p><div class="ref-data"><span>Neubau</span><span>Smart Home</span></div></div></article>
+    </div>
+    <div class="refs-foot">
+      <span class="refs-note">Eine Auswahl aus über 600 Projekten in der Region.</span>
+      <a class="link-arrow" href="#referenzen">Alle Referenzen ansehen</a>
+    </div>
+  </div>
+</section>
+
+<!-- ELEKTRO -->
+<section aria-labelledby="h-el" id="elektro" style="background:var(--surface);border-block:1px solid var(--line)">
+  <div class="wrap el-grid">
+    <div class="el-side">
+      <span class="eyebrow">Elektrotechnik</span>
+      <h2 id="h-el">Elektrotechnik, die man nicht sieht. Und auf die man sich verlässt.</h2>
+      <p class="lead">Vom ersten Leitungsplan im Neubau bis zur Prüfung Ihrer bestehenden Anlage.</p>
+      <div class="ph"><img src="img/elektro.jpg" alt="Elektriker arbeitet mit Tablet an einer Verteilung" loading="lazy" decoding="async"></div>
+    </div>
+    <div>
+      <div class="el-list">
+        <a class="el-item" href="#elektro" data-open="el"><h3>Elektroinstallation</h3><p>Neubau, Sanierung und Altbau. Staubarm und mit Rücksicht auf das bewohnte Haus.</p><span class="arr">→</span></a>
+        <a class="el-item" href="#elektro" data-open="el"><h3>Zählerschrank</h3><p>Erneuerung für Altbau, PV, Wallbox oder Wärmepumpe, abgestimmt mit dem Netzbetreiber.</p><span class="arr">→</span></a>
+        <a class="el-item" href="#elektro" data-open="el"><h3>E-Check</h3><p>Prüfung Ihrer Elektroanlage mit Protokoll. Für Eigentümer, Vermieter und Gewerbe.</p><span class="arr">→</span></a>
+        <a class="el-item" href="#elektro" data-open="el"><h3>Smart Home</h3><p>Licht, Beschattung, Heizung und Energie steuern. Im Neubau oder als Nachrüstung.</p><span class="arr">→</span></a>
+        <a class="el-item" href="#elektro" data-open="el"><h3>Wallbox</h3><p>Installation mit Prüfung des Hausanschlusses. Auf Wunsch mit eigenem Solarstrom laden.</p><span class="arr">→</span></a>
+      </div>
+      <div style="margin-top:32px"><button class="btn btn-primary" data-open="el">Elektro-Projekt anfragen</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- RECHNER -->
+<section aria-labelledby="h-calc" id="rechner">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">PV-Rechner</span>
+      <h2 id="h-calc">Erst rechnen. Dann entscheiden.</h2>
+      <p class="lead">Wie groß sollte Ihre Anlage sein, und lohnt sich ein Speicher? Eine erste Einschätzung in zwei Minuten, ohne Angabe von Kontaktdaten.</p>
+    </div>
+    <div class="calc">
+      <div class="calc-in">
+        <div class="field">
+          <label for="c-verbrauch">Jahresstromverbrauch <span class="mono" id="c-verbrauch-out">4.000 kWh</span></label>
+          <input type="range" id="c-verbrauch" min="1500" max="15000" step="250" value="4000">
+          <small>Steht auf Ihrer Jahresabrechnung.</small>
+        </div>
+        <div class="field">
+          <span class="lbl" id="l-ausr">Ausrichtung des Dachs</span>
+          <div class="seg" role="group" aria-labelledby="l-ausr" data-name="ausr">
+            <button aria-pressed="true" data-v="1">Süd</button>
+            <button aria-pressed="false" data-v="0.9">Ost-West</button>
+            <button aria-pressed="false" data-v="0.85">Ost</button>
+            <button aria-pressed="false" data-v="0.85">West</button>
+          </div>
+        </div>
+        <div class="field">
+          <span class="lbl" id="l-plan">Geplant oder vorhanden</span>
+          <div class="seg" role="group" aria-labelledby="l-plan" data-name="plan" data-multi="1">
+            <button aria-pressed="false" data-v="2000">E-Auto</button>
+            <button aria-pressed="false" data-v="3500">Wärmepumpe</button>
+          </div>
+          <small>Erhöht den angenommenen Verbrauch.</small>
+        </div>
+        <div class="field">
+          <span class="lbl" id="l-sp">Stromspeicher</span>
+          <div class="seg" role="group" aria-labelledby="l-sp" data-name="sp">
+            <button aria-pressed="true" data-v="1">Mit Speicher</button>
+            <button aria-pressed="false" data-v="0">Ohne Speicher</button>
+          </div>
+        </div>
+      </div>
+      <div class="calc-out" aria-live="polite">
+        <div class="out-big"><span class="l">Empfohlene Anlagengröße</span><span class="n" id="o-kwp">4–6 kWp</span></div>
+        <div class="out-row">
+          <div class="out-cell"><span class="n mono" id="o-ertrag">0 kWh</span><span class="l">geschätzter Jahresertrag</span></div>
+          <div class="out-cell"><span class="n mono" id="o-spar">0 €</span><span class="l">geschätzte Ersparnis pro Jahr</span></div>
+        </div>
+        <div class="bars" aria-label="Anteil Ihres Verbrauchs aus eigenem Solarstrom">
+          <span class="l" style="font-size:.85rem;color:var(--ink-muted)">Anteil Ihres Verbrauchs aus eigenem Solarstrom</span>
+          <div class="bar"><span>ohne Speicher</span><div class="bar-track"><div class="bar-fill dim" id="b-no"></div></div><span class="mono" id="t-no">0 %</span></div>
+          <div class="bar"><span>mit Speicher</span><div class="bar-track"><div class="bar-fill" id="b-yes"></div></div><span class="mono" id="t-yes">0 %</span></div>
+        </div>
+        <details class="assume">
+          <summary>So rechnen wir (Annahmen anpassen)</summary>
+          <div class="assume-grid">
+            <label for="a-preis">Strompreis €/kWh<input id="a-preis" type="number" step="0.01" min="0" value="0.35"></label>
+            <label for="a-verg">Vergütung €/kWh<input id="a-verg" type="number" step="0.01" min="0" value="0.08"></label>
+            <label for="a-ertrag">Ertrag kWh/kWp<input id="a-ertrag" type="number" step="10" min="500" value="950"></label>
+          </div>
+          <p class="calc-disclaimer" style="margin-top:12px">Vereinfachtes Modell mit Beispielwerten. Bitte tragen Sie Ihren Strompreis ein, die aktuelle Vergütung und den regionalen Ertrag.</p>
+        </details>
+        <p class="calc-disclaimer">Eine Schätzung, keine Zusage. Die genaue Auslegung erfolgt nach der Besichtigung, denn kein Dach gleicht dem anderen.</p>
+        <button class="btn btn-primary" id="calc-cta" style="justify-self:start">Ergebnis mit dem Meister besprechen</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABLAUF -->
+<section aria-labelledby="h-steps" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Ablauf</span>
+      <h2 id="h-steps">Von der ersten Frage bis zur Übergabe.</h2>
+    </div>
+    <div class="steps">
+      <div class="step"><h3>Gespräch</h3><p>Ihr Verbrauch, Ihre Pläne, Ihre Fragen. Persönlich, am Telefon oder bei Ihnen zu Hause.</p><span class="dur">ca. 45 Minuten</span></div>
+      <div class="step"><h3>Besichtigung &amp; Planung</h3><p>Dach, Ausrichtung, Verschattung und Zählerschrank. Daraus entsteht die Auslegung.</p><span class="dur">meist innerhalb von 10 Tagen</span></div>
+      <div class="step"><h3>Angebot</h3><p>Verständlich, mit allen Positionen und einer Ertragsprognose für Ihr Haus.</p><span class="dur">innerhalb von 5 Werktagen</span></div>
+      <div class="step"><h3>Ausführung &amp; Übergabe</h3><p>Montage, Netzanschluss, Inbetriebnahme und Einweisung durch unser eigenes Team.</p><span class="dur">PV-Montage meist an 1–2 Tagen</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- BEWERTUNGEN -->
+<section aria-labelledby="h-rev" style="background:var(--surface);border-block:1px solid var(--line)">
+  <div class="wrap">
+    <div class="reviews-head">
+      <div class="sec-head" style="margin:0">
+        <span class="eyebrow">Bewertungen</span>
+        <h2 id="h-rev">Was unsere Kunden schreiben.</h2>
+      </div>
+      <div class="score"><span class="n mono">4,9</span><div><div class="stars" aria-hidden="true">★★★★★</div><span class="eyebrow">126 Bewertungen · Quelle: Google</span></div></div>
+    </div>
+    <div class="reviews">
+      <figure class="review" style="margin:0"><div class="stars" aria-hidden="true">★★★★★</div><blockquote>Herr Mustermann hat sich unser Dach und den Zählerschrank genau angesehen und uns ehrlich gesagt, welcher Speicher sich für uns lohnt. Die Montage war nach zwei Tagen fertig.</blockquote><footer>Erika M. · Windorf · Oktober 2026</footer></figure>
+      <figure class="review" style="margin:0"><div class="stars" aria-hidden="true">★★★★★</div><blockquote>Termin pünktlich, Baustelle jeden Abend sauber. Die Anlage läuft seit einem Jahr ohne Probleme, und bei Fragen ruft jemand zurück.</blockquote><footer>Max M. · Hofkirchen · September 2026</footer></figure>
+      <figure class="review" style="margin:0"><div class="stars" aria-hidden="true">★★★★★</div><blockquote>Komplette Elektrik im Haus von 1958 erneuert, während wir darin gewohnt haben. Staubarm, gut abgestimmt und genau im Angebotsrahmen.</blockquote><footer>Familie Muster · Vilshofen · Juli 2026</footer></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ANSPRECHPARTNER + NACHWEISE -->
+<section aria-labelledby="h-person" id="ansprechpartner">
+  <div class="wrap">
+    <div class="person">
+      <div class="ph"><img src="img/meister.jpg" alt="Porträt von Max Mustermann, Elektrotechnikermeister" loading="lazy" decoding="async"></div>
+      <div class="person-body">
+        <span class="eyebrow">Ihr Ansprechpartner</span>
+        <h2 id="h-person">Sie sprechen mit dem Meister.</h2>
+        <p class="lead"><span data-b="meister">Max Mustermann</span>, Elektrotechnikermeister und Inhaber, begleitet Ihr Projekt persönlich: von der Beratung bis zur Inbetriebnahme.</p>
+        <div class="person-contact">
+          <span class="tel-big" data-b="tel">01234 567890</span>
+        </div>
+        <div class="hero-ctas" style="margin-top:0">
+          <button class="btn btn-primary" data-open="pv">Persönliche PV-Beratung anfragen</button>
+          <a class="btn btn-plain" href="#kontakt">Per WhatsApp schreiben</a>
+        </div>
+      </div>
+    </div>
+    <div class="certs" aria-label="Nachweise">
+      <div class="cert"><span><b>Meisterbetrieb</b>eingetragen in der Handwerksrolle</span></div>
+      <div class="cert"><span><b>Elektro-Innung</b>Mitgliedsbetrieb</span></div>
+      <div class="cert"><span><b>Netzbetreiber</b>im Installateurverzeichnis</span></div>
+      <div class="cert"><span><b>PV &amp; Speicher</b>zertifizierter Fachpartner</span></div>
+      <div class="cert"><span><b>Wallbox &amp; Smart Home</b>geschulter Fachbetrieb</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- EINSATZGEBIET -->
+<section aria-labelledby="h-area" id="einsatzgebiet" style="background:var(--surface);border-block:1px solid var(--line)">
+  <div class="wrap area">
+    <div class="map">
+      <svg viewBox="0 0 520 380" role="img" aria-label="Einsatzgebiet rund um den Firmensitz">
+        <circle class="ring" cx="260" cy="190" r="70"/>
+        <circle class="ring" cx="260" cy="190" r="130"/>
+        <circle class="ring" cx="260" cy="190" r="180"/>
+        <text x="338" y="146">10 km</text><text x="378" y="88">20 km</text><text x="410" y="40">30 km</text>
+        <circle class="dot" cx="200" cy="140" r="5"/><text x="210" y="136">Windorf</text>
+        <circle class="dot" cx="330" cy="225" r="5"/><text x="340" y="229">Hofkirchen</text>
+        <circle class="dot" cx="150" cy="270" r="5"/><text x="160" y="274">Aldersbach</text>
+        <circle class="dot" cx="380" cy="120" r="5"/><text x="300" y="112">Ortenburg</text>
+        <circle class="dot" cx="120" cy="120" r="5"/><text x="60" y="106">Aidenbach</text>
+        <circle class="dot" cx="300" cy="320" r="5"/><text x="310" y="324">Passau</text>
+        <circle class="ping" cx="260" cy="190" r="40"/>
+        <circle class="ping d2" cx="260" cy="190" r="40"/>
+        <circle class="hq" cx="260" cy="190" r="9"/>
+        <text class="hq-label" x="276" y="194" data-b="ort">Vilshofen</text>
+      </svg>
+    </div>
+    <div>
+      <span class="eyebrow">Einsatzgebiet</span>
+      <h2 id="h-area" style="margin-top:16px">Zu Hause in <span data-b="ort">Vilshofen</span> und Umgebung.</h2>
+      <p class="lead" style="margin-top:16px">Kurze Wege bedeuten schnelle Termine. Und einen Ansprechpartner, der auch nach der Inbetriebnahme in der Nähe ist.</p>
+      <ul class="orte">
+        <li>Windorf <span>8 km</span></li>
+        <li>Hofkirchen <span>9 km</span></li>
+        <li>Aldersbach <span>11 km</span></li>
+        <li>Ortenburg <span>13 km</span></li>
+        <li>Aidenbach <span>16 km</span></li>
+        <li>Passau <span>24 km</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ABSCHLUSS -->
+<section class="dark final" aria-labelledby="h-final" id="kontakt">
+  <div class="wrap final-grid">
+    <div>
+      <span class="eyebrow">Anfrage</span>
+      <h2 id="h-final" style="margin-top:16px">Sprechen wir über Ihr Vorhaben.</h2>
+      <p class="lead" style="margin-top:20px">Sie erhalten eine persönliche Rückmeldung, telefonisch oder per E-Mail, wie es Ihnen lieber ist.</p>
+      <div class="hero-ctas">
+        <button class="btn btn-primary" data-open="pv">Persönliche PV-Beratung anfragen</button>
+        <button class="btn btn-ghost" data-open="el">Elektro-Projekt anfragen</button>
+      </div>
+    </div>
+    <div class="final-contact">
+      <span>Telefon <br><b data-b="tel">01234 567890</b></span>
+      <span>E-Mail <br><b>info@muster-elektrotechnik.de</b></span>
+      <span>WhatsApp <br><b data-b="tel">01234 567890</b></span>
+      <span>Erreichbar <br><b>Mo–Fr 7–17 Uhr</b></span>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4 data-b="name">Muster Elektrotechnik</h4>
+        <p>Musterstraße 1<br>94474 <span data-b="ort">Vilshofen</span> an der Donau</p>
+        <p style="margin-top:10px">info@muster-elektrotechnik.de</p>
+        <p style="margin-top:10px" class="mono" data-b="tel">01234 567890</p>
+      </div>
+      <div><h4>Photovoltaik</h4><ul><li><a href="#pv">PV &amp; Speicher</a></li><li><a href="#rechner">PV-Rechner</a></li><li><a href="#referenzen">Referenzen</a></li></ul></div>
+      <div><h4>Elektro</h4><ul><li><a href="#elektro">Elektroinstallation</a></li><li><a href="#elektro">Zählerschrank</a></li><li><a href="#elektro">E-Check</a></li><li><a href="#elektro">Smart Home</a></li><li><a href="#elektro">Wallbox</a></li></ul></div>
+      <div><h4>Betrieb</h4><ul><li><a href="#ansprechpartner">Über uns</a></li><li><a href="#einsatzgebiet">Einsatzgebiet</a></li><li><a href="#kontakt">Kontakt</a></li></ul></div>
+    </div>
+    <div class="foot-bottom"><span>© <span id="yr">2026</span> <span data-b="name">Muster Elektrotechnik</span></span><a href="#top">Impressum</a><a href="#top">Datenschutz</a><span style="margin-left:auto">Beispielseite mit fiktivem Unternehmen · Fotos: Freepik</span></div>
+  </div>
+</footer>
+
+<!-- Mobile Kontaktleiste -->
+<nav class="mbar" aria-label="Schnellkontakt">
+  <a href="#kontakt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Anrufen</a>
+  <a href="#kontakt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/></svg>WhatsApp</a>
+  <button class="go" data-open="pv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12h14M13 6l6 6-6 6"/></svg>Anfrage</button>
+</nav>
+
+<!-- Anfrage-Dialog -->
+<dialog id="dlg" aria-labelledby="dlg-title">
+  <form class="dlg" id="dlg-form" novalidate>
+    <div>
+      <div class="dlg-head">
+        <div><span class="eyebrow" id="dlg-eyebrow">Schritt 1 von 4</span><h3 id="dlg-title" style="margin-top:6px">Persönliche PV-Beratung anfragen</h3></div>
+        <button type="button" class="dlg-x" id="dlg-x" aria-label="Schließen">×</button>
+      </div>
+      <div class="dlg-tabs" role="tablist">
+        <button type="button" role="tab" aria-selected="true" data-flow="pv">Photovoltaik</button>
+        <button type="button" role="tab" aria-selected="false" data-flow="el">Elektro</button>
+      </div>
+    </div>
+    <div class="progress" id="dlg-progress"></div>
+    <div class="dlg-body" id="dlg-body"></div>
+    <div class="dlg-foot">
+      <span class="dlg-trust">Meisterbetrieb · persönliche Rückmeldung</span>
+      <div class="dlg-btns">
+        <button type="button" class="btn btn-plain" id="dlg-back">Zurück</button>
+        <button type="submit" class="btn btn-primary" id="dlg-next">Weiter</button>
+      </div>
+    </div>
+  </form>
+</dialog>
+
+<!-- Branding-Panel (Demo) -->
+<button class="brand-fab" id="brand-fab" aria-expanded="false" aria-controls="brand-panel"><i></i>Branding</button>
+<aside class="brand-panel" id="brand-panel" hidden aria-label="Branding anpassen">
+  <div style="display:flex;justify-content:space-between;align-items:start;gap:12px">
+    <div><h3>Branding anpassen</h3><p style="margin-top:6px">Nur für die Präsentation. Änderungen wirken sofort auf der ganzen Seite.</p></div>
+    <button class="dlg-x" id="brand-x" aria-label="Schließen">×</button>
+  </div>
+  <div class="field"><label for="b-name">Firmenname</label><input class="inp" id="b-name" autocomplete="off"></div>
+  <div class="field"><label for="b-ort">Ort</label><input class="inp" id="b-ort" autocomplete="off"></div>
+  <div class="field"><label for="b-tel">Telefon</label><input class="inp" id="b-tel" autocomplete="off"></div>
+  <div class="field"><label for="b-meister">Name des Meisters</label><input class="inp" id="b-meister" autocomplete="off"></div>
+  <div class="field"><label for="b-since">Gegründet</label><input class="inp" id="b-since" autocomplete="off"></div>
+  <div class="field">
+    <span class="lbl" id="l-logo">Logo-Entwurf</span>
+    <div class="logo-opts" role="group" aria-labelledby="l-logo" id="logo-opts"></div>
+  </div>
+  <div class="field">
+    <span class="lbl">Akzentfarbe</span>
+    <div class="swatches" id="swatches">
+      <button class="swatch" data-c="#B8733F" title="Kupfer" aria-label="Kupfer"></button>
+      <button class="swatch" data-c="#2F7F7A" title="Petrol" aria-label="Petrol"></button>
+      <button class="swatch" data-c="#3E63DD" title="Ultramarin" aria-label="Ultramarin"></button>
+      <button class="swatch" data-c="#D9A62E" title="Sonnengelb" aria-label="Sonnengelb"></button>
+      <button class="swatch" data-c="#5F8F3E" title="Moosgrün" aria-label="Moosgrün"></button>
+      <button class="swatch" data-c="#A23B3B" title="Ziegelrot" aria-label="Ziegelrot"></button>
+      <input type="color" id="b-color" value="#B8733F" aria-label="Eigene Farbe wählen">
+    </div>
+  </div>
+  <div class="panel-row">
+    <button class="btn btn-plain" id="b-reset">Zurücksetzen</button>
+    <button class="btn btn-primary" id="b-done">Fertig</button>
+  </div>
+</aside>
+
+<script>
+(function(){
+  const $ = (s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+  const fmt = n => Math.round(n).toLocaleString('de-DE');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function tween(el,to,f){
+    if(reduce||el._v==null){ el._v=to; el.textContent=f(to); return; }
+    const from=el._v, t0=performance.now(); el._v=to; cancelAnimationFrame(el._raf);
+    const step=t=>{ const k=Math.min(1,(t-t0)/500), e=1-Math.pow(1-k,3); el.textContent=f(from+(to-from)*e); if(k<1) el._raf=requestAnimationFrame(step); };
+    el._raf=requestAnimationFrame(step);
+  }
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  /* ---------- Branding ---------- */
+  const DEF = {name:'Muster Elektrotechnik', ort:'Vilshofen', tel:'01234 567890', meister:'Max Mustermann', since:'2006', color:'#B8733F', logo:'sonnenpuls'};
+  const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const initial=()=>{const w=(B.name||'').trim().split(/\s+/);const p=(w.length>1&&/^elektro/i.test(w[0]))?w[1]:w[0];return (p||'E').charAt(0).toUpperCase();};
+  const MARKS={
+    blitz:(fg,a)=>`<svg viewBox="0 0 48 48"><rect x="3" y="3" width="42" height="42" rx="9" fill="none" stroke="${a}" stroke-width="2.6"/><path d="M27.5 9 15.5 27h9.5l-3.5 13 12-18h-9.5z" fill="${a}"/></svg>`,
+    monogramm:(fg,a,L)=>`<svg viewBox="0 0 48 48"><rect x="2" y="2" width="44" height="44" rx="11" fill="${a}"/><text x="24" y="34" text-anchor="middle" font-family="Archivo, Arial, sans-serif" font-weight="800" font-size="27" font-stretch="112%" fill="${inkFor(a)}">${esc(L)}</text><path d="M37 8 33 15h4l-4 7" fill="none" stroke="${inkFor(a)}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/></svg>`,
+    sonnenpuls:(fg,a)=>`<svg viewBox="0 0 48 48"><path d="M10 28a14 14 0 0 1 28 0" fill="none" stroke="${a}" stroke-width="3.6" stroke-linecap="round"/><path d="M24 5v4.5M11 10.5l3 3M37 10.5l-3 3M4 26h3.5M40.5 26H44" stroke="${a}" stroke-width="3" stroke-linecap="round"/><path d="M4 37h12l3.2-6 5 12 4-9 2 3H44" fill="none" stroke="${fg}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+    steckdose:(fg,a)=>`<svg viewBox="0 0 48 48"><circle cx="21" cy="27" r="16" fill="none" stroke="${fg}" stroke-width="3.2"/><rect x="19.2" y="11" width="3.6" height="5" rx="1" fill="${fg}"/><rect x="19.2" y="38" width="3.6" height="5" rx="1" fill="${fg}"/><circle cx="15" cy="27" r="2.8" fill="${fg}"/><circle cx="27" cy="27" r="2.8" fill="${fg}"/><circle cx="40" cy="8" r="4.2" fill="${a}"/><path d="M40 0.8v1.6M46.6 8h-1.6M44.7 3.3l-1.1 1.1" stroke="${a}" stroke-width="1.8" stroke-linecap="round"/></svg>`,
+    modulraster:(fg,a)=>{const s=5,w=15,P=(x,y0,y1,c)=>`<polygon points="${x},${y1} ${x+w},${y1} ${x+w+s},${y0} ${x+s},${y0}" fill="${c}"/>`;return `<svg viewBox="0 0 48 48">${P(3,25,40,fg)}${P(20,25,40,fg)}${P(8.7,8,23,fg)}${P(25.7,8,23,a)}</svg>`},
+    phasen:(fg,a)=>`<svg viewBox="0 0 48 48"><rect x="7" y="27" width="8" height="15" rx="2" fill="${fg}"/><rect x="20" y="18" width="8" height="24" rx="2" fill="${fg}"/><rect x="33" y="9" width="8" height="33" rx="2" fill="${a}"/><circle cx="11" cy="14" r="4" fill="none" stroke="${a}" stroke-width="2.6"/></svg>`,
+    wortmarke:(fg,a,L)=>`<svg viewBox="0 0 48 48"><rect x="2" y="2" width="44" height="44" rx="10" fill="none" stroke="${a}" stroke-width="3"/><text x="24" y="33" text-anchor="middle" font-family="Archivo, Arial, sans-serif" font-weight="800" font-size="24" font-stretch="125%" fill="${fg}">${esc(L)}</text></svg>`
+  };
+  const LOGO_NAMES={blitz:'Platzhalter',monogramm:'Monogramm',sonnenpuls:'Sonne & Strom',steckdose:'Steckkontakt',modulraster:'Modulraster',phasen:'Drei Phasen',wortmarke:'Wortmarke'};
+  let B = {...DEF};
+  /* feste Beispieldaten, nichts aus dem Browser laden */
+  function inkFor(hex){
+    const h=hex.replace('#',''); const r=parseInt(h.slice(0,2),16)/255,g=parseInt(h.slice(2,4),16)/255,b=parseInt(h.slice(4,6),16)/255;
+    const L = c=> c<=.03928? c/12.92 : Math.pow((c+.055)/1.055,2.4);
+    const lum = .2126*L(r)+.7152*L(g)+.0722*L(b);
+    return lum>.42 ? '#121519' : '#FFFFFF';
+  }
+  function applyBrand(){
+    ['name','ort','tel','meister','since'].forEach(k=>{ $$('[data-b="'+k+'"]').forEach(el=>el.textContent=B[k]||DEF[k]); });
+    document.documentElement.style.setProperty('--accent', B.color);
+    document.documentElement.style.setProperty('--accent-ink', inkFor(B.color));
+    $$('.swatch').forEach(s=>s.setAttribute('aria-pressed', String(s.dataset.c.toLowerCase()===B.color.toLowerCase())));
+    const mk = MARKS[B.logo] ? B.logo : 'blitz';
+    $('#logo-mark').innerHTML = MARKS[mk]('#E9EAEC', B.color, initial());
+    $('#logo-opts').innerHTML = Object.keys(MARKS).map(k=>`<button class="logo-opt" data-l="${k}" aria-pressed="${k===mk}" title="${LOGO_NAMES[k]}" aria-label="${LOGO_NAMES[k]}">${MARKS[k]('#E9EAEC',B.color,initial())}</button>`).join('');
+    $$('.logo-opt').forEach(b=>b.addEventListener('click',()=>{B.logo=b.dataset.l;applyBrand();}));
+    $('#b-color').value = B.color;
+    
+  }
+  ['name','ort','tel','meister','since'].forEach(k=>{
+    const inp = $('#b-'+k); inp.value = B[k];
+    inp.addEventListener('input', ()=>{ B[k]=inp.value; applyBrand(); });
+  });
+  $$('.swatch').forEach(s=>{ s.style.background=s.dataset.c; s.addEventListener('click',()=>{B.color=s.dataset.c;applyBrand();}); });
+  $('#b-color').addEventListener('input', e=>{ B.color=e.target.value; applyBrand(); });
+  $('#b-reset').addEventListener('click', ()=>{ B={...DEF}; ['name','ort','tel','meister','since'].forEach(k=>$('#b-'+k).value=B[k]); applyBrand(); });
+  const panel=$('#brand-panel'), fab=$('#brand-fab');
+  const togglePanel = open => { panel.hidden=!open; fab.setAttribute('aria-expanded',String(open)); fab.hidden=open; if(open) $('#b-name').focus(); };
+  fab.addEventListener('click',()=>togglePanel(true));
+  $('#brand-x').addEventListener('click',()=>togglePanel(false));
+  $('#b-done').addEventListener('click',()=>togglePanel(false));
+  applyBrand();
+
+  /* ---------- Energiesystem ---------- */
+  const INFO = {
+    pv:['Solarmodule','Erzeugen Strom auf Ihrem Dach. Wir prüfen vorher Ausrichtung, Verschattung und Zustand des Dachs. Erst danach empfehlen wir eine Anlagengröße.'],
+    wr:['Wechselrichter','Wandelt den Gleichstrom der Module in Haushaltsstrom um und verteilt ihn: zuerst ins Haus, dann in den Speicher, dann ins Netz.'],
+    haus:['Ihr Haus','Jede selbst genutzte Kilowattstunde müssen Sie nicht einkaufen. Voraussetzung ist eine zeitgemäße Elektroinstallation und ein passender Zählerschrank.'],
+    netz:['Stromnetz','Überschüssiger Strom wird eingespeist und vergütet. Anmeldung und Abstimmung mit dem Netzbetreiber übernehmen wir.'],
+    speicher:['Stromspeicher','Hält tagsüber erzeugten Strom für den Abend bereit. Ob er sich lohnt, hängt davon ab, wann Sie Strom verbrauchen. Das rechnen wir mit Ihnen durch.'],
+    wallbox:['Wallbox','Lädt Ihr E-Auto, auf Wunsch bevorzugt mit eigenem Solarstrom. Wir prüfen vorher Hausanschluss und Zählerschrank.']
+  };
+  $$('.energy .node').forEach(n=>{
+    const act=()=>{ $$('.energy .node').forEach(x=>x.classList.remove('on')); n.classList.add('on'); const [t,p]=INFO[n.dataset.k]; $('#e-title').textContent=t; $('#e-text').textContent=p; };
+    n.addEventListener('click',act); n.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){e.preventDefault();act();} });
+  });
+
+  /* ---------- Referenz-Filter ---------- */
+  $$('.chip').forEach(c=>c.addEventListener('click',()=>{
+    $$('.chip').forEach(x=>x.setAttribute('aria-pressed','false')); c.setAttribute('aria-pressed','true');
+    const f=c.dataset.f; let shown=0;
+    $$('#refs .ref').forEach(r=>{ const ok = f==='alle' ? shown<3 : r.dataset.c===f; r.hidden=!ok; if(ok) shown++; });
+  }));
+
+  /* ---------- PV-Rechner (vereinfachtes Modell) ---------- */
+  const calc = {ausr:1, plan:new Set(), sp:1};
+  $$('.seg').forEach(g=>{
+    const name=g.dataset.name, multi=!!g.dataset.multi;
+    $$('button',g).forEach(b=>b.addEventListener('click',()=>{
+      if(multi){ const on=b.getAttribute('aria-pressed')!=='true'; b.setAttribute('aria-pressed',String(on)); on?calc.plan.add(b):calc.plan.delete(b); }
+      else { $$('button',g).forEach(x=>x.setAttribute('aria-pressed','false')); b.setAttribute('aria-pressed','true'); calc[name]=parseFloat(b.dataset.v); calc[name+'Label']=b.textContent; }
+      run();
+    }));
+  });
+  calc.ausrLabel='Süd';
+  const num = id => Math.max(0, parseFloat($(id).value.replace(',','.'))||0);
+  function run(){
+    const base = parseFloat($('#c-verbrauch').value);
+    $('#c-verbrauch-out').textContent = fmt(base)+' kWh';
+    let cons = base; calc.plan.forEach(b=>cons+=parseFloat(b.dataset.v));
+    const yieldPer = num('#a-ertrag')*calc.ausr;
+    const kwpLo = Math.max(3, Math.round(cons/1000)), kwpHi = Math.max(kwpLo+2, Math.round(cons/1000*1.5));
+    const kwp = (kwpLo+kwpHi)/2;
+    const prod = kwp*yieldPer;
+    const r = prod/cons;
+    const aNo = Math.min(.40, .22 + .08*Math.min(r,1.5));
+    const aYes = Math.min(.80, aNo + .32*Math.min(r,1.3)/1.3);
+    const a = calc.sp ? aYes : aNo;
+    const self = cons*a, feed = Math.max(0, prod-self);
+    const save = self*num('#a-preis') + feed*num('#a-verg');
+    $('#o-kwp').textContent = kwpLo+'–'+kwpHi+' kWp';
+    tween($('#o-ertrag'), prod, v=>fmt(v)+' kWh');
+    tween($('#o-spar'), save, v=>'≈ '+(Math.round(v/10)*10).toLocaleString('de-DE')+' €');
+    $('#b-no').style.width=(aNo*100)+'%'; $('#t-no').textContent=Math.round(aNo*100)+' %';
+    $('#b-yes').style.width=(aYes*100)+'%'; $('#t-yes').textContent=Math.round(aYes*100)+' %';
+    calc.cons=Math.round(cons);
+  }
+  ['#c-verbrauch','#a-preis','#a-verg','#a-ertrag'].forEach(id=>$(id).addEventListener('input',run));
+  run();
+
+  /* ---------- Anfrage-Strecken ---------- */
+  const ZEIT=['So bald wie möglich','In 3–6 Monaten','Später','Noch offen'];
+  const KONTAKT=[{t:'text',k:'name',l:'Vor- und Nachname',req:1},{t:'tel',k:'tel',l:'Telefon',req:1},{t:'email',k:'email',l:'E-Mail',req:1},{t:'choice',k:'weg',l:'Bevorzugter Kontakt',o:['Anruf','E-Mail','WhatsApp']},{t:'check',k:'ds',l:'Ich bin einverstanden, dass meine Angaben zur Bearbeitung der Anfrage gespeichert werden. Hinweise in der Datenschutzerklärung.',req:1}];
+  const FLOWS = {
+    pv:{title:'Persönliche PV-Beratung anfragen', steps:[
+      {h:'Objekt',f:[{t:'choice',k:'kunde',l:'Für wen?',o:['Privat','Gewerbe','Landwirtschaft'],req:1},{t:'choice',k:'gebaeude',l:'Gebäudeart',o:['Einfamilienhaus','Doppel-/Reihenhaus','Mehrfamilienhaus','Halle','Scheune/Stall','Sonstiges'],req:1},{t:'choice',k:'bau',l:'Neubau oder Bestand',o:['Neubau','Bestand'],req:1},{t:'text',k:'plz',l:'PLZ und Ort der Anlage',req:1}]},
+      {h:'Dach',f:[{t:'choice',k:'dachart',l:'Dachart',o:['Satteldach','Pultdach','Walmdach','Flachdach','Sonstiges','Weiß nicht'],req:1},{t:'choice',k:'ausr',l:'Ausrichtung der Hauptfläche',o:['Süd','Ost-West','Ost','West','Nord','Weiß nicht'],req:1},{t:'choice',k:'schatten',l:'Verschattung',o:['Keine','Teilweise','Stark','Weiß nicht']},{t:'number',k:'flaeche',l:'Nutzbare Dachfläche ca. (m²)'}]},
+      {h:'Verbrauch & Wünsche',f:[{t:'number',k:'verbrauch',l:'Jahresstromverbrauch (kWh)',req:1},{t:'choice',k:'speicher',l:'Stromspeicher gewünscht?',o:['Ja','Nein','Beratung gewünscht'],req:1},{t:'multi',k:'geplant',l:'Vorhanden oder geplant',o:['E-Auto/Wallbox','Wärmepumpe','Klimaanlage']},{t:'choice',k:'zeit',l:'Gewünschter Zeitraum',o:ZEIT}]},
+      {h:'Kontakt',f:KONTAKT}
+    ]},
+    el:{title:'Elektro-Projekt anfragen', steps:[
+      {h:'Anliegen',f:[{t:'multi',k:'anliegen',l:'Worum geht es?',o:['Elektroinstallation Neubau','Sanierung / Altbau','Zählerschrank','E-Check','Smart Home','Wallbox','Störung / Reparatur','Sonstiges'],req:1},{t:'choice',k:'kunde',l:'Für wen?',o:['Privat','Gewerbe','Landwirtschaft','Hausverwaltung'],req:1}]},
+      {h:'Objekt',f:[{t:'choice',k:'objekt',l:'Objektart',o:['Einfamilienhaus','Mehrfamilienhaus','Wohnung','Gewerbe','Landwirtschaft'],req:1},{t:'choice',k:'bau',l:'Neubau oder Bestand',o:['Neubau','Bestand'],req:1},{t:'number',k:'baujahr',l:'Baujahr ca.'},{t:'text',k:'plz',l:'PLZ und Ort',req:1}]},
+      {h:'Details',f:[{t:'area',k:'text',l:'Beschreiben Sie kurz Ihr Vorhaben',req:1},{t:'choice',k:'zeit',l:'Gewünschter Zeitraum',o:ZEIT}]},
+      {h:'Kontakt',f:KONTAKT}
+    ]}
+  };
+  const dlg=$('#dlg'); let flow='pv', step=0, data={pv:{},el:{}};
+  function fieldHTML(f,i){
+    const id='f-'+flow+'-'+f.k, star=f.req?' <span class="req">*</span>':'', v=data[flow][f.k];
+    let h='<div class="field" data-k="'+f.k+'">';
+    if(f.t==='choice'||f.t==='multi'){
+      h+='<span class="lbl" id="'+id+'-l">'+f.l+star+'</span><div class="opts" role="group" aria-labelledby="'+id+'-l">';
+      f.o.forEach(o=>{ const on = f.t==='multi' ? (v||[]).includes(o) : v===o; h+='<button type="button" class="opt" aria-pressed="'+on+'" data-o="'+o+'">'+o+'</button>'; });
+      h+='</div>';
+    } else if(f.t==='check'){
+      h+='<label class="check" for="'+id+'"><input type="checkbox" id="'+id+'" '+(v?'checked':'')+'><span>'+f.l+star+'</span></label>';
+    } else if(f.t==='area'){
+      h+='<label for="'+id+'">'+f.l+star+'</label><textarea class="inp" id="'+id+'">'+(v||'')+'</textarea>';
+    } else {
+      const type = f.t==='number'?'number':f.t; const im = f.t==='number'?' inputmode="numeric"':'';
+      h+='<label for="'+id+'">'+f.l+star+'</label><input class="inp" type="'+type+'"'+im+' id="'+id+'" value="'+(v||'')+'" autocomplete="'+({name:'name',tel:'tel',email:'email',plz:'postal-code'}[f.k]||'off')+'">';
+    }
+    return h+'<span class="err" aria-live="polite"></span></div>';
+  }
+  function render(){
+    const F=FLOWS[flow], st=F.steps[step];
+    $('#dlg-title').textContent=F.title;
+    $$('.dlg-tabs button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.flow===flow)));
+    $('#dlg-progress').innerHTML=F.steps.map((_,i)=>'<span class="'+(i<=step?'on':'')+'"></span>').join('');
+    if(step>=F.steps.length){ return; }
+    $('#dlg-eyebrow').textContent='Schritt '+(step+1)+' von '+F.steps.length+' · '+st.h;
+    $('#dlg-body').innerHTML=st.f.map(fieldHTML).join('');
+    $('#dlg-back').hidden = step===0;
+    $('#dlg-next').textContent = step===F.steps.length-1 ? 'Anfrage senden' : 'Weiter';
+    $$('#dlg-body .field').forEach(fe=>{
+      const f=st.f.find(x=>x.k===fe.dataset.k);
+      $$('.opt',fe).forEach(b=>b.addEventListener('click',()=>{
+        if(f.t==='multi'){ const on=b.getAttribute('aria-pressed')!=='true'; b.setAttribute('aria-pressed',String(on)); }
+        else { $$('.opt',fe).forEach(x=>x.setAttribute('aria-pressed','false')); b.setAttribute('aria-pressed','true'); }
+        $('.err',fe).textContent='';
+      }));
+    });
+  }
+  function collect(){
+    const st=FLOWS[flow].steps[step]; let ok=true;
+    st.f.forEach(f=>{
+      const fe=$('#dlg-body .field[data-k="'+f.k+'"]'); let v;
+      if(f.t==='choice'){ const b=$('.opt[aria-pressed="true"]',fe); v=b?b.dataset.o:''; }
+      else if(f.t==='multi'){ v=$$('.opt[aria-pressed="true"]',fe).map(b=>b.dataset.o); }
+      else if(f.t==='check'){ v=$('input',fe).checked; }
+      else { v=$('input,textarea',fe).value.trim(); }
+      data[flow][f.k]=v;
+      let msg='';
+      if(f.req){
+        if(f.t==='multi'&&!v.length) msg='Bitte wählen Sie mindestens eine Option.';
+        else if(f.t==='choice'&&!v) msg='Bitte wählen Sie eine Option.';
+        else if(f.t==='check'&&!v) msg='Bitte bestätigen Sie die Einwilligung.';
+        else if(!['multi','choice','check'].includes(f.t)&&!v) msg='Bitte füllen Sie dieses Feld aus.';
+      }
+      if(!msg&&f.t==='email'&&v&&!/^\S+@\S+\.\S+$/.test(v)) msg='Bitte prüfen Sie die E-Mail-Adresse.';
+      $('.err',fe).textContent=msg; if(msg) ok=false;
+    });
+    return ok;
+  }
+  function done(){
+    const n=(data[flow].name||'').split(' ')[0];
+    $('#dlg-eyebrow').textContent='Anfrage erhalten';
+    $('#dlg-progress').innerHTML=FLOWS[flow].steps.map(()=>'<span class="on"></span>').join('');
+    $('#dlg-body').innerHTML='<div class="done"><div class="ok">✓</div><h3>Vielen Dank'+(n?', '+n.replace(/[<>&"]/g,''):'')+'.</h3><p class="lead" style="font-size:1rem">'+$('[data-b="meister"]').textContent.replace(/[<>&"]/g,'')+' meldet sich persönlich bei Ihnen. Wenn es eilt, erreichen Sie uns unter <b class="mono">'+B.tel.replace(/[<>&"]/g,'')+'</b>.</p><p class="refs-note">Demo: In dieser Vorschau wird nichts versendet.</p></div>';
+    $('#dlg-back').hidden=true; $('#dlg-next').textContent='Schließen'; step=99;
+  }
+  $('#dlg-form').addEventListener('submit',e=>{
+    e.preventDefault();
+    if(step===99){ dlg.close(); return; }
+    if(!collect()) return;
+    if(step<FLOWS[flow].steps.length-1){ step++; render(); $('#dlg-body').scrollTop=0; } else done();
+  });
+  $('#dlg-back').addEventListener('click',()=>{ collect(); if(step>0){ step--; render(); } });
+  $('#dlg-x').addEventListener('click',()=>dlg.close());
+  dlg.addEventListener('click',e=>{ if(e.target===dlg) dlg.close(); });
+  $$('.dlg-tabs button').forEach(b=>b.addEventListener('click',()=>{ if(step!==99) collect(); flow=b.dataset.flow; step=0; render(); }));
+  function openFlow(f){ flow=f; step=0; render(); if(!dlg.open) dlg.showModal(); }
+  $$('[data-open]').forEach(b=>b.addEventListener('click',e=>{ e.preventDefault(); openFlow(b.dataset.open); }));
+  /* ---------- Bewegung & Licht ---------- */
+  const head=$('.site-head'), sp=$('#sp');
+  const onScroll=()=>{ const h=document.documentElement, max=(h.scrollHeight-h.clientHeight)||1; sp.style.setProperty('--p',(h.scrollTop/max).toFixed(4)); head.classList.toggle('scrolled',h.scrollTop>40); };
+  addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  if(reduce){ $$('svg').forEach(s=>s.pauseAnimations&&s.pauseAnimations()); }
+  else if(matchMedia('(hover: hover)').matches){
+    const hero=$('.hero'), glow=$('.hero-glow');
+    hero.addEventListener('pointermove',e=>{ const r=glow.getBoundingClientRect(); glow.style.setProperty('--gx',((e.clientX-r.left)/r.width*100).toFixed(1)+'%'); glow.style.setProperty('--gy',((e.clientY-r.top)/r.height*100).toFixed(1)+'%'); });
+    $$('.way,.ref').forEach(el=>el.addEventListener('pointermove',e=>{ const r=el.getBoundingClientRect(); el.style.setProperty('--mx',(e.clientX-r.left)+'px'); el.style.setProperty('--my',(e.clientY-r.top)+'px'); }));
+  }
+
+  $('#calc-cta').addEventListener('click',()=>{
+    data.pv.verbrauch=String(calc.cons); data.pv.ausr=calc.ausrLabel; data.pv.speicher=calc.sp?'Ja':'Nein';
+    openFlow('pv');
+  });
+})();
+</script>
+
+</html>
